@@ -11,7 +11,7 @@ jobs:
   hygiene:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: No generated artifacts or runtime data
         run: |
           if git ls-files | grep -E '__pycache__|\.pyc$|(^|/)dropbox/|\.db(-wal|-shm)?$'; then
@@ -22,7 +22,7 @@ jobs:
   python:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -46,14 +46,17 @@ jobs:
   node:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Node syntax
         run: node --check tools/gateway/pin_gateway.mjs
 
   powershell:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
       - name: PowerShell syntax
         shell: pwsh
         run: |
