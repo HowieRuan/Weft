@@ -1,0 +1,8 @@
+{
+  "_readme": "Example ops request. Write to <dropbox>/ops/in/<id>.json (atomically). Allowed actions: status/forensics/restart-dsh/restart-tailscale/wifi-connect. There is deliberately no reboot/shutdown/sleep.",
+  "schema": 1,
+  "id": "20260101-120000-a1b2c3",
+  "action": "status",
+  "args": {},
+  "at": "2026-01-01T12:00:00.0000000+08:00"
+}

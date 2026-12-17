@@ -1,0 +1,23 @@
+{
+  "_readme": "Local example for a disposable trial. Set paths for this computer. Use a dedicated share, keep state local and do not run the system installer for the trial. Leave optional integrations off.",
+  "nodeName": "node-a",
+  "role": "node",
+  "dropbox": "D:\\Weft\\dropbox",
+  "stateDir": "D:\\Weft\\state",
+  "dshPort": 3081,
+  "dshRestartCmd": "",
+  "wifiSsids": [],
+  "opsActions": ["status"],
+  "opsMaxPerRun": 3,
+  "opsRequestTimeout": 180,
+  "hmacSecretFile": "",
+  "jobStableSeconds": 2,
+  "jobPollSeconds": 3,
+  "jobDefaultTimeout": 3600,
+  "jobDefaultCwd": "",
+  "jobEnv": {},
+  "heartbeatExtra": {},
+  "pythonExe": "D:\\Weft\\env\\python.exe",
+  "pythonEnvDir": "D:\\Weft\\env",
+  "anchorUrl": ""
+}

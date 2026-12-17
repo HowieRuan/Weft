@@ -1,0 +1,9 @@
+{
+  "_readme": "Example job request. Write to <dropbox>/jobs/in/<id>.json. script must live under <dropbox>/jobs/scripts/. out/<id>.json is the only execution marker.",
+  "schema": 1,
+  "id": "job-20260101-abcdef",
+  "script": "scripts/hello.py",
+  "args": ["--n", "3"],
+  "cwd": "work/job-20260101-abcdef",
+  "timeout_s": 600
+}

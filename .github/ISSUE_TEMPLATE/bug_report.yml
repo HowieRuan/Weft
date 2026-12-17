@@ -1,0 +1,77 @@
+name: Bug report
+description: Report a reproducible problem with a component or its documentation.
+title: "[Bug] "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve the project. **Do not include real tokens, tailnet/device names, private paths, queue payloads, database dumps, browser traces or unredacted logs.** Use a synthetic example and redact output.
+
+        For a security vulnerability, stop and read `SECURITY.md` first. Do not post exploit details in a public issue.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - File queue / runner / submitter
+        - Task bus / worker / handler
+        - PIN gateway
+        - Read-only file agent / fetch
+        - Ops queue / node guard / peer watch
+        - Installer / deployment helper / doctor
+        - Documentation / examples
+        - CI or tests
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: The preview version or commit SHA you tested.
+      placeholder: "0.2 preview; commit ..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected observation
+      description: What did you expect to see, and why?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Observed behavior
+      description: What happened? Include the exact message, error code or symptom.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal synthetic reproduction
+      description: Steps, sanitized config and redacted output. Never paste real secrets or live queue data.
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python, Node.js and PowerShell versions as relevant.
+      placeholder: "Windows 11; Python 3.14; Node 24; PowerShell 5.1"
+  - type: textarea
+    id: extra
+    attributes:
+      label: Checks performed
+      description: Relevant tests, skips/failures, or what you already ruled out.
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before submitting
+      options:
+        - label: I removed tokens, device/tailnet names, private paths, session data and unredacted logs from this report.
+          required: true
+        - label: This is not a public security advisory with exploit details.
+          required: true

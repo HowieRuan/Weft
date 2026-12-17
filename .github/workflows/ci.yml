@@ -1,0 +1,76 @@
+name: ci
+
+permissions:
+  contents: read
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No generated artifacts or runtime data
+        run: |
+          if git ls-files | grep -E '__pycache__|\.pyc$|(^|/)dropbox/|\.db(-wal|-shm)?$'; then
+            echo "tracked runtime/generated artifacts found" >&2
+            exit 1
+          fi
+
+  python:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Python syntax
+        run: python -m compileall -q tools scripts examples tests
+      - name: Python tests
+        run: python -m unittest discover -s tests -v
+      - name: JSON syntax
+        shell: python
+        run: |
+          import glob, json
+          bad = 0
+          for f in glob.glob("**/*.json", recursive=True):
+              try:
+                  json.load(open(f, encoding="utf-8-sig"))
+              except Exception as e:
+                  bad += 1
+                  print("FAIL", f, e)
+          raise SystemExit(1 if bad else 0)
+
+  node:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Node syntax
+        run: node --check tools/gateway/pin_gateway.mjs
+
+  powershell:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PowerShell syntax
+        shell: pwsh
+        run: |
+          $bad = 0
+          Get-ChildItem -Recurse -Include *.ps1 | ForEach-Object {
+            $tokens = $null
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile(
+              $_.FullName, [ref]$tokens, [ref]$errors) | Out-Null
+            if ($errors.Count -gt 0) {
+              $bad++
+              Write-Host "FAIL $($_.FullName)"
+              $errors | ForEach-Object { Write-Host "  $($_.Message)" }
+            }
+          }
+          if ($bad -gt 0) { exit 1 }
+          Write-Host "all PowerShell files parse"
+      - name: Job queue self-test
+        shell: pwsh
+        run: ./tests/job_runner_selftest.ps1

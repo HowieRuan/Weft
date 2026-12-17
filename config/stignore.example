@@ -1,0 +1,43 @@
+# Syncthing ignore template for the shared Weft folder.
+#
+# Review on each device before use. The filename is `.stignore` at the shared folder root.
+# Logs are local with this template. Ignore rules are not backups or access control.
+# Never sync secrets, live databases, logs or editor/tool caches.
+# Keep queue payloads/results out of VCS via the repository .gitignore as well.
+
+(?d).stfolder
+(?d).stversions
+(?d).sync-conflict-*
+(?d)*.tmp
+(?d)*.log
+
+secrets
+*.secret
+*.token
+*token*.txt
+pin.txt
+*.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.p12
+*.kdbx
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+id_ecdsa*
+id_dsa*
+
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+node_modules
+__pycache__
+.vscode
+.idea
+.DS_Store
+Thumbs.db

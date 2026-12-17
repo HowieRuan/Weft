@@ -1,0 +1,21 @@
+{
+  "_readme": "Illustrative single local instance. Not a ready-to-run configuration. Review upstream compatibility and store your actual configuration and secrets outside Git and all synced folders.",
+  "pinFile": "C:\\Weft\\secrets\\pin.txt",
+  "secretFile": "C:\\Weft\\state\\gateway.secret",
+  "logFile": "C:\\Weft\\logs\\gateway.log",
+  "tokenIdleMinutes": 720,
+  "trustForwardedFor": false,
+  "secureCookies": true,
+  "exposeUpstream": false,
+  "instances": [
+    {
+      "name": "local",
+      "label": "Example UI",
+      "auth": "tab",
+      "listen": { "host": "127.0.0.1", "port": 8793 },
+      "upstream": "http://127.0.0.1:3081",
+      "upstreamHost": "127.0.0.1:3081",
+      "token": { "kind": "json", "path": "C:\\Weft\\secrets\\upstream.json", "key": "AGENT_WEB_TOKEN" }
+    }
+  ]
+}

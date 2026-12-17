@@ -1,0 +1,7 @@
+{
+  "_readme": "Map each approved node to a dedicated export folder, separate from the mailbox. Do not use a home directory or a secret store. There is intentionally no default export.",
+  "schema": 1,
+  "node-a": [
+    { "name": "sample", "path": "D:\\Weft\\sample-export" }
+  ]
+}

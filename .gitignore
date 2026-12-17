@@ -1,0 +1,60 @@
+# --- secrets: never commit -------------------------------------------------
+secrets/
+*.secret
+*.token
+*token*.txt
+pin.txt
+*.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.p12
+*.kdbx
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+id_ecdsa*
+id_dsa*
+
+# --- local runtime data (the weft must never be committed) --------------
+dropbox/
+state/
+logs/
+artifacts/
+heartbeat/
+taskd/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.log
+*.tmp
+*.sync-conflict-*
+.stfolder/
+.stversions/
+
+# local config (copied from *.example.json; may contain private paths/URLs)
+config/weft.config.json
+config/gateway.json
+gateway.json
+
+# Machine-specific deployment records are not source files.
+/backups/
+/last-apply.json
+/config.json
+/tools/gateway/pin_gateway.json
+/config/fetch-roots.json
+*.before-*
+
+# --- tooling ---------------------------------------------------------------
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

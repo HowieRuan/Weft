@@ -1,0 +1,18 @@
+{
+  "_readme": "Example fetch v2 request. Write to <dropbox>/fetch/requests-v2/<node>/<id>.json. content/date_from/date_to/ttl_hours are reserved and currently ignored.",
+  "schema": 2,
+  "id": "fetch-20260101-abcdef",
+  "created_at": "2026-01-01T12:00:00+08:00",
+  "client": "hub",
+  "target": "node-a",
+  "action": "search",
+  "top": 5,
+  "ttl_hours": 48,
+  "query": {
+    "text": "keyword another",
+    "extensions": ["md", "py"],
+    "content": false,
+    "date_from": "",
+    "date_to": ""
+  }
+}
