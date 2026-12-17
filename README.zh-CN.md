@@ -4,7 +4,7 @@
 
 把 Python 作业交给自己的另一台机器。断开连接后，等下次同步再查看执行回执。
 
-**为什么叫 Weft？** Weft（纬线）是在经线之间穿行的线；这里指在你自己的机器之间传递的作业。四字母、一个音节，好记。
+**为什么叫 Weft？** Weft（纬线）是在经线之间穿行的线；这里指在你自己的机器之间传递的作业。
 
 **Windows 优先的参考实现 · 0.2 预览版 · MIT**  
 [English](README.md) · [第一个作业](examples/gpu-job/README.md) · [Agent 操作手册](skills/weft/SKILL.md) · [协议](docs/protocols.md) · [验证范围](docs/code-review.md)
