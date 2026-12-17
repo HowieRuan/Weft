@@ -17,7 +17,9 @@ This is an inventory of observable behavior and remaining limitations. It is **n
 
 ## 🧪 What has been exercised
 
-The [test inventory](../tests/README.md) describes fixtures and omissions. A local preview run on Windows discovered 24 Python tests: 23 passed and one filesystem-link case was skipped because the environment could not create a link. The PowerShell self-test encountered a missing heartbeat file on one run; a fresh repeat completed all eight checks. A separate queue check sampled three in-flight heartbeat timestamps and also saw one transient unreadable sample. **The intermittent read is unresolved.** These are local observations, not hosted CI results.
+The [test inventory](../tests/README.md) describes fixtures and omissions. A local preview run on Windows discovered 24 Python tests: 23 passed and one filesystem-link case was skipped because the environment could not create a link. The PowerShell self-test encountered a missing heartbeat file on one run; a fresh repeat completed all eight checks. A separate queue check sampled three in-flight heartbeat timestamps and also saw one transient unreadable sample. **The intermittent read is unresolved.**
+
+Hosted GitHub Actions passes its four jobs: workspace hygiene, Windows Python tests, Node syntax and Windows PowerShell syntax plus the queue self-test. The PowerShell job now installs Python 3.11 explicitly; an earlier run had failed that job before Python was declared there. Hosted runs still do not exercise real file replication, live hosts or real browser authentication.
 
 ## 🚧 Conditions for a stronger release
 

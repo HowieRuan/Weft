@@ -1,5 +1,7 @@
 # Weft
 
+[![CI](https://github.com/HowieRuan/Weft/actions/workflows/ci.yml/badge.svg)](https://github.com/HowieRuan/Weft/actions/workflows/ci.yml)
+
 把 Python 作业交给自己的另一台机器。断开连接后，等下次同步再查看执行回执。
 
 **为什么叫 Weft？** Weft（纬线）是在经线之间穿行的线；这里指在你自己的机器之间传递的作业。四字母、一个音节，好记。

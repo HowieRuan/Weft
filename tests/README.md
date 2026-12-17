@@ -22,4 +22,6 @@ The task-bus fixture runs a local echo example. The gateway uses a synthetic HTT
 
 ## 📌 Interpretation
 
-During local preview verification one run read the heartbeat while its pathname was unavailable. A clean repeat passed. A separate queue check confirmed multiple in-flight heartbeat timestamps and an unchanged receipt after a duplicate ID was refused, while also seeing one transient unreadable heartbeat sample. Record both observations; a repeat is not a fix. The tests use local directories and do not exercise actual file replication. No hosted CI or live-environment result is implied.
+During local preview verification one run read the heartbeat while its pathname was unavailable. A clean repeat passed. A separate queue check confirmed multiple in-flight heartbeat timestamps and an unchanged receipt after a duplicate ID was refused, while also seeing one transient unreadable heartbeat sample. Record both observations; a repeat is not a fix.
+
+Hosted GitHub Actions runs on the current commit pass the workspace hygiene, Windows Python, Node syntax and Windows PowerShell jobs (including the queue self-test). The PowerShell job installs Python 3.11 explicitly before running it. The tests use local directories and do not exercise actual file replication, live hosts or real browser authentication; the intermittent local heartbeat read observation remains unresolved.

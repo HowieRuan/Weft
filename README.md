@@ -1,5 +1,7 @@
 # Weft
 
+[![CI](https://github.com/HowieRuan/Weft/actions/workflows/ci.yml/badge.svg)](https://github.com/HowieRuan/Weft/actions/workflows/ci.yml)
+
 Send a Python job to a machine you own. Read the result when you reconnect.
 
 **Why “Weft”?** In weaving, the *weft* is the thread that crosses the warp. Here it is the work that crosses between your own machines.
