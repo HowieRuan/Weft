@@ -6,6 +6,9 @@
 #   3. a timeout is enforced and recorded
 #   4. an existing out marker prevents re-execution after a runner restart
 #
+# It waits for a runner heartbeat before submitting (instead of a fixed startup
+# sleep) and polls heartbeat reads with a bounded retry window.
+#
 # Usage (Windows PowerShell 5.1+):
 #   .\tests\job_runner_selftest.ps1
 # Exit 0 on success; 1 on failure. It only touches a temp directory it creates.
@@ -27,7 +30,8 @@ if (-not (Test-Path $runner)) { throw "runner not found: $runner" }
 
 $tmp = Join-Path $env:TEMP ('weft-selftest-' + [guid]::NewGuid().ToString('N'))
 $jobs = Join-Path $tmp 'jobs'
-foreach ($d in @($jobs, (Join-Path $jobs 'scripts'), (Join-Path $jobs 'work'))) {
+foreach ($d in @($jobs, (Join-Path $jobs 'in'), (Join-Path $jobs 'out'), (Join-Path $jobs 'logs'),
+        (Join-Path $jobs 'scripts'), (Join-Path $jobs 'work'))) {
     New-Item -ItemType Directory -Force -Path $d | Out-Null
 }
 
@@ -63,6 +67,26 @@ function Start-Runner {
     Start-Process powershell.exe -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass',
         '-WindowStyle', 'Hidden', '-File', $runner, '-Config', $cfgPath) -WindowStyle Hidden -PassThru
 }
+function Get-HeartbeatItem {
+    # Poll briefly: a reader can catch the brief replacement window between writes.
+    $hbPath = Join-Path $jobs 'heartbeat.json'
+    for ($i = 0; $i -lt 20; $i++) {
+        try {
+            $item = Get-Item -LiteralPath $hbPath -ErrorAction Stop
+            if ($item) { return $item }
+        } catch { }
+        Start-Sleep -Milliseconds 200
+    }
+    return $null
+}
+function Wait-HeartbeatItem([int]$seconds = 30) {
+    $deadline = (Get-Date).AddSeconds($seconds)
+    while ((Get-Date) -lt $deadline) {
+        $item = Get-HeartbeatItem
+        if ($item) { return $item }
+    }
+    return $null
+}
 function Wait-Out([string]$id, [int]$seconds) {
     $f = Join-Path $jobs "out\$id.json"
     $deadline = (Get-Date).AddSeconds($seconds)
@@ -86,22 +110,30 @@ function Check([string]$name, [bool]$ok, [string]$detail) {
 
 $p = Start-Runner
 try {
-    Start-Sleep -Seconds 3
+    # Readiness comes from the runner's own heartbeat, not a fixed startup sleep.
+    $first = Wait-HeartbeatItem 30
+    if (-not $first) { throw 'runner did not write a heartbeat within 30s' }
     Submit 'self-ok' 'scripts/hello.py'
     $r = Wait-Out 'self-ok' 30
     Check 'normal job' ($r -and $r.ok -eq $true -and $r.exit -eq 0) ($r | ConvertTo-Json -Compress)
-    Check 'heartbeat exists' (Test-Path (Join-Path $jobs 'heartbeat.json')) 'missing jobs/heartbeat.json'
-    $hbIdle = Join-Path $jobs 'heartbeat.json'
-    $hbBefore = (Get-Item $hbIdle).LastWriteTime
-    Start-Sleep -Seconds 6
-    Check 'idle heartbeat advances' ((Get-Item $hbIdle).LastWriteTime -gt $hbBefore) 'heartbeat did not refresh while idle'
+    $hbIdle = Get-HeartbeatItem
+    Check 'heartbeat exists' ($null -ne $hbIdle) 'missing jobs/heartbeat.json'
+    $hbBefore = if ($hbIdle) { $hbIdle.LastWriteTime } else { [datetime]::MinValue }
+    $advanced = $false
+    $deadline = (Get-Date).AddSeconds(15)
+    while ((Get-Date) -lt $deadline) {
+        $nowHb = Get-HeartbeatItem
+        if ($nowHb -and $nowHb.LastWriteTime -gt $hbBefore) { $advanced = $true; break }
+        Start-Sleep -Milliseconds 500
+    }
+    Check 'idle heartbeat advances' $advanced 'heartbeat did not refresh while idle'
 
     # >15 s job: a broken Timer heartbeat used to kill the runner around 15 s.
     Submit 'self-long' 'scripts/long.py' 60
     $r = Wait-Out 'self-long' 45
     Check 'long job survives' ($r -and $r.ok -eq $true -and $r.timed_out -eq $false) ($r | ConvertTo-Json -Compress)
-    $hb = Join-Path $jobs 'heartbeat.json'
-    Check 'long-job heartbeat advanced' ((Test-Path $hb) -and ((Get-Item $hb).LastWriteTime -gt (Get-Date).AddMinutes(-5))) 'heartbeat stale/missing'
+    $hb = Get-HeartbeatItem
+    Check 'long-job heartbeat advanced' (($null -ne $hb) -and ($hb.LastWriteTime -gt (Get-Date).AddMinutes(-5))) 'heartbeat stale/missing'
 
     Submit 'self-trav' '..\..\..\Windows\System32\evil.py' 10
     $r = Wait-Out 'self-trav' 30
