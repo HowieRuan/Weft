@@ -22,11 +22,3 @@ The [test inventory](../tests/README.md) describes fixtures and omissions. A loc
 After that observation, the queue self-test was hardened to wait for a runner heartbeat before submitting and to poll heartbeat reads within a bounded window instead of using a fixed startup sleep or a single read. This tolerates brief replacement windows; it does not eliminate them or prove the path is always present.
 
 Hosted GitHub Actions passes its four jobs: workspace hygiene, Windows Python tests, Node syntax and Windows PowerShell syntax plus the queue self-test. The PowerShell job installs Python 3.11 explicitly; an earlier run had failed that job before Python was declared there, and a later one succeeded. Hosted runs still do not exercise real file replication, live hosts or real browser authentication.
-
-## 🚧 Conditions for a stronger release
-
-- Observe multiple in-flight heartbeat timestamps tied to the same job; allow bounded read retries without treating missing observations as success.
-- Check both delivery orders (receipt first, artifact first) and recovery after a crash with no receipt. Do not use a relaunch as the test for whether a job already ran.
-- Test a fresh browser with synthetic history, including connection loss and a restored selection. Do not import real session data into a fixture.
-- Validate each optional component independently in an isolated environment. Verify which host policies change and ensure the restore procedure covers them.
-- Distinguish errors in the task record from effects outside it. Match any retry policy to the workload's ability to tolerate duplicates.

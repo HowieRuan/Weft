@@ -43,4 +43,4 @@ Use a short reply: **ID · execution path · last confirmed observation · missi
 - Do not run a job as an administrator, add a service, change power settings, modify a network route, remove or move a receipt, clear a queue, or enable a new handler as a troubleshooting shortcut.
 - Never assume a task's cancellation stopped its child process, or that a lost lease stopped a worker. Confirm external effects separately.
 - A file-service read can still disclose data, and a fetch copy is replicated. Only handle intentionally selected non-sensitive exports.
-- No automatic script signing, per-attempt fencing, complete process-tree containment or quota enforcement is promised. [Proposals](../../docs/roadmap.md) are not shipped controls.
+- No automatic script signing, per-attempt fencing, complete process-tree containment or quota enforcement is provided in this preview.

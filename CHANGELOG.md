@@ -21,7 +21,6 @@ This project follows a lightweight preview versioning scheme: versions are named
 - No job signing, sandbox, per-attempt fencing, exact process-tree containment, automatic retention or cross-node atomic claim.
 - Receipts suppress ordinary repeats; a crash before the receipt can cause a repeat. Waiting timeouts are not execution cancellations.
 - The PIN gateway is not a public identity system; gateways are version-sensitive and need end-to-end browser checks. No standalone dashboard is included.
-- The connection window for entering your own public Weft workspace URL is a **next-version design prototype**, not part of this preview.
 - This snapshot has not been promoted to a production release. See [`docs/code-review.md`](docs/code-review.md) for local test observations and remaining limitations.
 
 ### Not included

@@ -71,6 +71,6 @@ Next, follow the [local two-terminal walkthrough](examples/gpu-job/README.md). I
 
 ## 📚 Read further
 
-[Architecture](docs/architecture.md) · [Transport](docs/transport.md) · [Queue rules](docs/queue-rules.md) · [Troubleshooting](docs/pitfalls.md) · [Security model](docs/security.md) · [Report a concern](SECURITY.md) · [Design trade-offs](docs/design-assessment.md) · [Prior art](docs/prior-art.md) · [Proposals only](docs/roadmap.md) · [All docs](docs/README.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [MIT license](LICENSE)
+[Architecture](docs/architecture.md) · [Transport](docs/transport.md) · [Queue rules](docs/queue-rules.md) · [Troubleshooting](docs/pitfalls.md) · [Security model](docs/security.md) · [Report a concern](SECURITY.md) · [Design trade-offs](docs/design-assessment.md) · [Prior art](docs/prior-art.md) · [All docs](docs/README.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [MIT license](LICENSE)
 
 [^1]: Syncthing, [FAQ: synchronization and backup behavior](https://docs.syncthing.net/users/faq.html#what-is-syncthing).

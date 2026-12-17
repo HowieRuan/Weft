@@ -21,6 +21,6 @@ Choose another system when independent tenants, strict isolation, transactional 
 
 A common failure is to mistake delivery for execution, execution for result return, or a gateway response for application availability. A receipt, a log and an artifact each answer different questions. See the [test limits](code-review.md) and [examples](../examples/scientific-job/README.md).
 
-## 🔭 What is not implemented
+## 🚧 Out of scope for this preview
 
-The [roadmap](roadmap.md) describes proposed work, including script pinning, per-attempt fencing, process containment, quotas and traceability. It is neither an implementation list nor a promise of a release date. [Prior art](prior-art.md) explains how these patterns relate to tools with different goals.
+This snapshot does not provide script signing, per-attempt fencing, complete process-tree containment, quotas or traceability. It is a small trusted-machine template, not a general scheduler or multi-tenant control plane. [Prior art](prior-art.md) explains how these patterns relate to tools with different goals.

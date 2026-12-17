@@ -23,11 +23,7 @@ A safe public entry has two layers: a TLS reverse proxy/access gateway, then a l
 5. **Limit and observe.** Rate-limit login and API traffic, record access/audit events, back up the configuration and keep the proxy updated. Review logs for secrets before sharing.
 6. **Verify end to end.** Login, static modules, WebSocket/EventSource streams, a real application read, and recovery after a disconnect are separate checks. If you publish an unrelated second route directly to the upstream, that route is outside the gateway's protection.
 
-**Gateway note.** The public gateway in this tree supports local/private binds by default. `GW_ALLOW_NON_TAILNET_BIND=1` is an explicit opt-out for unusual deployments; it does not supply TLS or authentication. Binding a public interface directly is not the recommended deployment.
-
-## 🪟 The "connect your own website" window is next-version work
-
-A later Console design lets a person enter their own HTTPS Weft workspace URL in a connection window, with public, private and local-demo modes. That is **not implemented in this v0.2 preview**; this release has no standalone console. A connection window must not become a public server that fetches arbitrary URLs: doing so would create an open proxy and SSRF risk. A production design should use a same-origin site or a loopback-only connector with explicit target binding and user authentication.
+**Gateway note.** The public gateway in this tree supports local/private binds by default. `GW_ALLOW_NON_TAILNET_BIND=1` is an explicit opt-out for unusual deployments; it does not supply TLS or authentication. Binding a public interface directly is not the recommended deployment. This preview includes no standalone console and no arbitrary URL-fetching proxy.
 
 ## 📬 File mailbox over the internet
 
@@ -36,7 +32,7 @@ Syncthing can connect devices over the internet, including relays when direct pa
 - A device that can write the job mailbox can cause code to run as the runner account. Share only with devices and people you trust.
 - A receipt suppresses ordinary repeats on a replica, not exactly-once execution across a crash or a second executor. Keep one execution host per mailbox.
 - Synchronization is not a backup; deletions propagate. Keep separate backups and test a restore.
-- Delivery latency depends on when replicas are online together. A console should show `as_of`/stale state rather than claim real-time liveness.
+- Delivery latency depends on when replicas are online together. Read results with their observed time rather than assuming real-time liveness.
 
 ## 🔐 Minimum public checklist
 

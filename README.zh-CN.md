@@ -70,6 +70,6 @@ powershell.exe -NoProfile -File .\tests\job_runner_selftest.ps1
 
 ## 📚 深入阅读
 
-[架构](docs/architecture.md) · [传输方式](docs/transport.md) · [队列约定](docs/queue-rules.md) · [排障](docs/pitfalls.md) · [安全报告](SECURITY.md) · [设计取舍](docs/design-assessment.md) · [相关工作](docs/prior-art.md) · [未实现的路线图](docs/roadmap.md) · [全部文档](docs/README.md) · [参与贡献](CONTRIBUTING.md) · [变更记录](CHANGELOG.md) · [许可](LICENSE)
+[架构](docs/architecture.md) · [传输方式](docs/transport.md) · [队列约定](docs/queue-rules.md) · [排障](docs/pitfalls.md) · [安全报告](SECURITY.md) · [设计取舍](docs/design-assessment.md) · [相关工作](docs/prior-art.md) · [全部文档](docs/README.md) · [参与贡献](CONTRIBUTING.md) · [变更记录](CHANGELOG.md) · [许可](LICENSE)
 
 [^1]: Syncthing [官方 FAQ：同步时机与备份边界](https://docs.syncthing.net/users/faq.html#what-is-syncthing)。
